@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fresh Laundry - Kasir</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+  <div class="container">
+    <!-- Logo Laundry -->
+    <img src="logo.jpg" alt="Logo Laundry" style="width: 100px; display: block; margin: 0 auto 20px;" />
+    <h1 style="text-align:center;">Fresh Laundry</h1>
+    <p style="text-align:center; margin: -15px 0 15px; font-size: 14px;">
+      Jln Gang Lebak Sari, Tangerang <br />
+      WA: 0815415720
+    </p>
+
+    <!-- Tombol dan Daftar Harga -->
+    <button id="lihatHarga">Lihat Daftar Harga</button>
+    <div id="popupHarga" style="display: none;">
+      <h3>Daftar Harga</h3>
+      <ul>
+        <li>Cuci Kering: Rp5.000 / kg</li>
+        <li>Cuci Setrika: Rp10.000 / kg</li>
+        <li>Cuci Ekspres: Rp15.000 / kg</li>
+        <li>Tambah Parfum: +Rp2.000 / kg</li>
+        <li>Antar-Jemput: +Rp10.000 (flat)</li>
+      </ul>
+    </div>
+
+    <!-- Form Perhitungan -->
+    <label for="kg">Berat Cucian (Kg):</label>
+    <input type="number" id="kg" required />
+
+    <label for="jenis">Jenis Layanan:</label>
+    <select id="jenis">
+      <option value="kering">Cuci Kering</option>
+      <option value="setrika">Cuci Setrika</option>
+      <option value="ekspres">Cuci Ekspres</option>
+    </select>
+
+    <label><input type="checkbox" id="parfum" /> Pakai Parfum</label><br />
+    <label><input type="checkbox" id="antar" /> Antar-Jemput</label><br />
+
+    <button id="hitung">Hitung</button>
+    <button id="cetakStruk">Cetak Struk</button>
+    <button id="simpanPDF">Simpan ke PDF</button>
+
+    <p id="output"></p>
+
+    <button id="hapusRiwayat">Hapus Riwayat</button>
+
+    <h3>Riwayat Transaksi:</h3>
+    <ul id="riwayatList"></ul>
+
+    <!-- AREA STRUK -->
+    <div id="strukArea" style="display:none; font-family:'Courier New', monospace; font-size:12px;">
+      <div style="text-align:center;">
+        <img src="logo.jpg" alt="Logo" style="width:60px; margin-bottom:5px;" />
+        <h2 style="margin:0;">FRESH LAUNDRY</h2>
+        <p style="margin:0;">RAPI • BERSIH • WANGI</p>
+        <p style="margin:0;">Jln Gang Lebak Sari, Tangerang</p>
+        <p style="margin:0;">WA: 0815415720</p>
+      </div>
+      <hr />
+      <p><strong>Tgl Masuk:</strong> <span id="tglMasuk"></span></p>
+      <p><strong>Tgl Selesai:</strong> <span id="tglSelesai"></span></p>
+      <p><strong>Nama:</strong> <span id="namaPelanggan"></span></p>
+      <p><strong>Telp:</strong> <span id="telpPelanggan"></span></p>
+      <table style="width:100%; border-collapse:collapse;" border="1">
+        <thead>
+          <tr>
+            <th>No</th>
+            <th>Layanan</th>
+            <th>Harga</th>
+            <th>Jumlah</th>
+          </tr>
+        </thead>
+        <tbody id="tabelLayanan"></tbody>
+      </table>
+      <p style="text-align:right;"><strong>Total:</strong> <span id="totalStruk"></span></p>
+      <p>* Pengambilan barang harus disertai nota</p>
+      <p>* Klaim hanya berlaku 1x24 jam setelah pengambilan</p>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
